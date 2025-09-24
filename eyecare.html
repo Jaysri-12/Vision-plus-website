@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VisionPlus EyeCare</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <nav>
+  <div class="logo">
+    <h1 style="color:#38bdf8; font-size:1.8rem; font-weight:bold;">👁️ VisionPlus</h1>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#appointment">Appointment</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+  </ul>
+</nav>
+
+    <section class="hero">
+      <h1>Your Eye Health Matters</h1>
+      <p>Professional eye care services for all ages.</p>
+      <a href="#appointment" class="btn">Book an Appointment</a>
+    </section>
+  </header>
+
+  <section id="about">
+  <h2>About Us</h2>
+  <div class="about-container">
+    <div class="about-text">
+      <p>
+        At <strong>VisionPlus EyeCare</strong>, we are committed to providing 
+        world-class eye health solutions for patients of all ages. 
+        With our state-of-the-art diagnostic equipment and highly experienced 
+        specialists, we ensure precise and personalized treatment.
+      </p>
+      <p>
+        Our mission is to help you see the world more clearly. Whether it’s 
+        routine eye check-ups, advanced disease diagnosis, pediatric eye care, 
+        or stylish eyewear solutions, VisionPlus has you covered.
+      </p>
+      <ul>
+        <li>➡️ Comprehensive Eye Exams</li>
+        <li>➡️ Advanced Disease Detection</li>
+        <li>➡️ Specialized Pediatric Eye Care</li>
+        <li>➡️ Wide Range of Eyewear Options</li>
+      </ul>
+      <p>
+        We believe in <em>compassionate care, innovation, and excellence</em>. 
+        Your vision is our priority!
+      </p>
+    </div>
+    <div class="about-image">
+      <img src="download4.png" 
+           alt="Eye Care at VisionPlus">
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="service-grid">
+    <!-- Eye Exams -->
+    <div class="service" onclick="toggleExam()">
+      <h3>👓 Eye Exams</h3>
+      <p>Comprehensive eye exams using the latest tools will be done in the hospital.</p>
+      <p>If you have tym you can attend a quiz.</p>
+
+      <!-- Hidden Eye Exam Quiz -->
+      <div id="eye-exam" style="display:none; margin-top:15px; text-align:left;">
+        <h4>Eye Exam - Quiz</h4>
+        <form id="quizForm">
+          <div class="question">
+            <p>1. What part of the eye controls the amount of light entering?</p>
+            <label><input type="radio" name="q1" value="Cornea" /> Cornea</label><br>
+            <label><input type="radio" name="q1" value="Iris" /> Iris</label><br>
+            <label><input type="radio" name="q1" value="Lens" /> Lens</label>
+          </div>
+
+          <div class="question">
+            <p>2. What does 20/20 vision mean?</p>
+            <label><input type="radio" name="q2" value="Perfect vision" /> Perfect vision</label><br>
+            <label><input type="radio" name="q2" value="You can see at 20 feet what normal eyes see at 20 feet" /> You can see at 20 feet what normal eyes see at 20 feet</label><br>
+            <label><input type="radio" name="q2" value="You can see at 20 feet what others see at 40 feet" /> You can see at 20 feet what others see at 40 feet</label>
+          </div>
+
+          <div class="question">
+            <p>3. Which vitamin is essential for good vision?</p>
+            <label><input type="radio" name="q3" value="Vitamin A" /> Vitamin A</label><br>
+            <label><input type="radio" name="q3" value="Vitamin C" /> Vitamin C</label><br>
+            <label><input type="radio" name="q3" value="Vitamin D" /> Vitamin D</label>
+          </div>
+
+          <div class="question">
+            <p>4. Which eye condition is caused by increased pressure inside the eye?</p>
+            <label><input type="radio" name="q4" value="Cataract" /> Cataract</label><br>
+            <label><input type="radio" name="q4" value="Glaucoma" /> Glaucoma</label><br>
+            <label><input type="radio" name="q4" value="Astigmatism" /> Astigmatism</label>
+          </div>
+
+          <div class="question">
+            <p>5. What part of the eye focuses light onto the retina?</p>
+            <label><input type="radio" name="q5" value="Lens" /> Lens</label><br>
+            <label><input type="radio" name="q5" value="Pupil" /> Pupil</label><br>
+            <label><input type="radio" name="q5" value="Cornea" /> Cornea</label>
+          </div>
+
+          <button type="submit">Submit Exam</button>
+        </form>
+        <div id="result"></div>
+      </div>
+    </div>
+
+    <!-- Disease Diagnosis -->
+    <div class="service" onclick="toggleDiagnosis()">
+      <h3>🩺 Disease Diagnosis</h3>
+      <p>We detect and manage various eye diseases.</p>
+
+      <!-- Hidden Diagnosis Tool -->
+      <div id="diagnosis" style="display:none; margin-top:15px; text-align:left;">
+        <h4>Check Your Symptoms</h4>
+        <form id="diagnosisForm">
+          <label><input type="checkbox" name="symptom" value="blurry" /> Blurry Vision</label><br>
+          <label><input type="checkbox" name="symptom" value="pain" /> Eye Pain</label><br>
+          <label><input type="checkbox" name="symptom" value="redness" /> Redness</label><br>
+          <label><input type="checkbox" name="symptom" value="spots" /> Seeing Spots/Floaters</label><br>
+          <label><input type="checkbox" name="symptom" value="headache" /> Frequent Headaches</label><br>
+          <button type="submit">Get Possible Diagnosis</button>
+        </form>
+        <div id="diagnosisResult"></div>
+      </div>
+    </div>
+
+    <!-- Pediatric Eye Care -->
+    <div class="service" onclick="togglePediatric()">
+  <h3>🧒 Pediatric Eye Care</h3>
+  <p>Gentle care for your children's developing eyes.</p>
+
+  <!-- Hidden suggestions -->
+  <div id="pediatric" style="display:none; margin-top:15px; text-align:left;">
+    <h4>Eye Care Tips for Children</h4>
+    <ul>
+      <li>Encourage regular breaks from screens (20-20-20 rule).</li>
+      <li>Ensure proper lighting while reading or studying.</li>
+      <li>Provide a balanced diet rich in Vitamin A and Omega-3.</li>
+      <li>Protect eyes from UV rays with child-safe sunglasses.</li>
+      <li>Schedule regular eye checkups with a specialist.</li>
+    </ul>
+  </div>
+</div>
+
+
+    <!-- Eyewear -->
+   <div class="service" onclick="toggleEyewear()">
+  <h3>🕶️ Eyewear</h3>
+<p>Choose from a wide range of stylish glasses.</p>
+
+<!-- Hidden eyewear collection -->
+<div id="eyewear" style="display:none; margin-top:15px; text-align:left;">
+  <h4>Our Eyewear Collection</h4>
+  <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:10px;">
+    
+    <img src="https://images.pexels.com/photos/4500920/pexels-photo-4500920.jpeg"
+         alt="Classic Eyewear Frames" style="width:100%; border-radius:8px;">
+    
+    <img src="https://images.pexels.com/photos/5752242/pexels-photo-5752242.jpeg"
+         alt="Modern Spectacle Frames" style="width:100%; border-radius:8px;">
+
+    <img src="download5.png"
+         alt="Classic Eyewear Frames" style="width:100%; border-radius:8px;">
+    
+    <img src="download.jpg"
+          alt="Modern Spectacle Frames" style="width:100%; border-radius:8px;">
+    
+    <img src="download2.jpg"
+         alt="Fashion Eyeglasses Frames" style="width:100%; border-radius:8px;">
+
+    <img src="download3.jpg"
+         alt="Fashion Eyeglasses Frames" style="width:100%; border-radius:8px;">
+
+
+  </div>
+</div>
+
+
+
+</section>
+
+<style>
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .service {
+    padding: 20px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .service:hover {
+    background: #f0f8ff;
+    border-color: #007bff;
+    transform: scale(1.05);
+  }
+  #eye-exam, #diagnosis {
+    padding: 15px;
+    border-top: 1px solid #ccc;
+    margin-top: 10px;
+    background: #f9f9f9;
+    border-radius: 8px;
+  }
+  .question {
+    margin-bottom: 15px;
+  }
+  #result, #diagnosisResult {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: green;
+  }
+  button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #0056b3;
+  }
+</style>
+
+<script>
+  // Toggle Eye Exam
+  function toggleExam() {
+    let exam = document.getElementById("eye-exam");
+    exam.style.display = exam.style.display === "none" ? "block" : "none";
+  }
+
+  // Toggle Diagnosis
+  function toggleDiagnosis() {
+    let diag = document.getElementById("diagnosis");
+    diag.style.display = diag.style.display === "none" ? "block" : "none";
+  }
+
+//  Toggle Pediatric Eye Care
+  function togglePediatric() {
+  let ped = document.getElementById("pediatric");
+  ped.style.display = ped.style.display === "none" ? "block" : "none";
+}
+// Toggle Eyewear
+function toggleEyewear() {
+  let eye = document.getElementById("eyewear");
+  eye.style.display = eye.style.display === "none" ? "block" : "none";
+}
+
+
+
+  // Eye Exam Quiz Logic
+  document.getElementById("quizForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let score = 0;
+    const answers = {
+      q1: "Iris",
+      q2: "You can see at 20 feet what normal eyes see at 20 feet",
+      q3: "Vitamin A",
+      q4: "Glaucoma",
+      q5: "Lens",
+    };
+
+    for (let q in answers) {
+      let selected = document.querySelector(`input[name="${q}"]:checked`);
+      if (selected && selected.value === answers[q]) {
+        score++;
+      }
+    }
+
+    document.getElementById("result").innerText =
+      "Your Score: " + score + " / 5";
+  });
+
+  // Diagnosis Logic
+  document.getElementById("diagnosisForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let symptoms = [];
+    document.querySelectorAll('input[name="symptom"]:checked').forEach((s) =>
+      symptoms.push(s.value)
+    );
+
+    let result = "Based on your symptoms: ";
+    if (symptoms.includes("blurry") && symptoms.includes("headache")) {
+      result += "You may have **Refractive Error (like Myopia/Hyperopia)**.";
+    } else if (symptoms.includes("pain") && symptoms.includes("redness")) {
+      result += "You may have **Conjunctivitis or Eye Infection**.";
+    } else if (symptoms.includes("spots")) {
+      result += "You may have **Retinal Issues (Consult Immediately)**.";
+    } else if (symptoms.length === 0) {
+      result = "Please select at least one symptom.";
+    } else {
+      result += "Please consult an eye specialist for further checkup.";
+    }
+
+    document.getElementById("diagnosisResult").innerText = result;
+  });
+</script>
+
+  <section id="appointment">
+  <h2>Book an Appointment</h2>
+  <form id="appointmentForm" class="appointment-form">
+    
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your full name" required />
+    </div>
+    
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email" required />
+    </div>
+    
+    <div class="form-group">
+      <label for="date">Preferred Date</label>
+      <input type="date" id="date" required />
+    </div>
+    
+    <div class="form-group">
+      <label for="message">Describe Your Issue</label>
+      <textarea id="message" placeholder="Tell us briefly about your concern" rows="4"></textarea>
+    </div>
+    
+    <button type="submit" class="btn-submit">Book Appointment</button>
+  </form>
+  
+  <p id="form-message"></p>
+</section>
+
+
+  <section id="testimonials">
+    <h2>What Our Clients Say</h2>
+    <div class="testimonial">
+      <p>"VisionPlus helped me get the right glasses and the exam was super smooth!"</p>
+      <strong>- Sarah W.</strong>
+    </div>
+    <div class="testimonial">
+      <p>"Excellent pediatric care. My son was very comfortable and the staff were amazing."</p>
+      <strong>- Daniel M.</strong>
+    </div>
+  </section>
+
+  <footer>
+  <div class="footer-container">
+    <!-- Company Info -->
+    <div class="footer-section">
+      <h3>👁️ VisionPlus EyeCare</h3>
+      <p>Providing trusted eye care solutions with precision, compassion, and innovation.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+<div class="footer-section">
+  <h4>Contact Us</h4>
+  <p>📍 123 Vision Street, Hyderabad, India</p>
+  <p>📞 <a href="tel:+918328343092">+91 8328343092</a></p>
+  <p>📧 <a href="mailto:jayasrirandi@gmail.com">jayasrirandi@gmail.com</a></p>
+</div>
+
+
+    <!-- Social Media -->
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <div class="social-icons">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384014.png" alt="LinkedIn"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 VisionPlus EyeCare. All rights reserved.</p>
+  </div>
+</footer>
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script type="text/javascript">
+  (function() {
+    emailjs.init({
+      publicKey: "tktE8ml5p-uFXI_N3",  // ✅ your actual Public Key
+    });
+  })();
+</script>
+
+<!-- Your main script -->
+<script src="script.js"></script>
+</body>
+</html>
